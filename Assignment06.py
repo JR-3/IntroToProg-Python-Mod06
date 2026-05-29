@@ -1,5 +1,5 @@
 '''
-Title: Assignment06_Starter
+Title: Assignment06
 Desc: This assignment demonstrates using functions
 with structured error handling
 Change Log: (Who, When, What)
@@ -82,11 +82,10 @@ class IO:
         choice = "0"
         try:
             choice = input("Enter your menu choice number: ")
-            if choice not in ("1", "2", "3", "4"):  # Note these are strings
+            if choice not in ("1", "2", "3", "4"):
                 raise Exception("Please, choose only 1, 2, 3, or 4")
         except Exception as e:
-            IO.output_error_messages(e.__str__())  # Not passing the exception object to avoid the technical message
-
+            IO.output_error_messages(e.__str__())
         return choice
 
     @staticmethod
@@ -105,7 +104,7 @@ class IO:
             students.append(student_data)
             print(f"You have registered {student_first_name} {student_last_name} for {course_name}.")
         except ValueError as e:
-            print(e)  # Prints the custom message
+            print(e)
             print("-- Technical Error Message -- ")
             print(e.__doc__)
             print(e.__str__())
@@ -145,6 +144,10 @@ while True:
 
     elif menu_choice == "4":  # End the program
         break  # out of the while loop
+    else:
+        print("Please only choose option 1, 2, or 3")
+
+print("Program Ended")
 
 
 
